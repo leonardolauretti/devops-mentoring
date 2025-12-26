@@ -1,0 +1,36 @@
+services:
+
+  postgres:
+    image: postgres:15
+    restart: always
+    environment:
+      POSTGRES_USER: app
+      POSTGRES_PASSWORD: app
+      POSTGRES_DB: app
+    ports:
+      - '5432:5432'
+    volumes:
+      - postgres_volume:/var/lib/postgresql/data
+    networks:
+      - app_network
+
+  pgadmin:
+    image: dpage/pgadmin4
+    restart: always
+    environment:
+      PGADMIN_DEFAULT_EMAIL: app@app.com
+      PGADMIN_DEFAULT_PASSWORD: app
+    ports:
+      - "8080:80"
+    networks:
+      - app_network
+    depends_on:
+      - postgres
+
+volumes:
+  postgres_volume:
+    driver: local
+
+networks: 
+  app_network:
+    driver: bridge
